@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dheeraj Poojary — PostgreSQL Database Developer — Résumé</title>
+    <meta name="description" content="Résumé: PostgreSQL database developer, PL/pgSQL, ETL, JSONB integration and query performance." />
+    <style>
+      :root {
+        --ink: #14140f;
+        --muted: #55524a;
+        --rule: #d9d5cc;
+        --accent: #8a5a12;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #f4f2ed;
+        color: var(--ink);
+        font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .sheet {
+        max-width: 820px;
+        margin: 32px auto;
+        background: #fff;
+        padding: 48px 56px 56px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.07);
+      }
+      header {
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 27px;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .role {
+        margin: 6px 0 0;
+        font-size: 13.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .contact {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+      }
+      .contact a { color: var(--muted); text-decoration: none; border-bottom: 1px solid #ccc; }
+      h2 {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 26px 0 8px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid var(--rule);
+        font-weight: 700;
+      }
+      p { margin: 0 0 6px; }
+      .summary { font-size: 13.5px; }
+      .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+      .row .when { font-size: 12px; color: var(--muted); white-space: nowrap; }
+      .job { margin-bottom: 14px; }
+      .job:last-child { margin-bottom: 0; }
+      .job h3 { font-size: 14px; margin: 0; font-weight: 650; }
+      .job .org { font-size: 13px; color: var(--muted); margin: 1px 0 5px; }
+      ul { margin: 4px 0 0; padding-left: 17px; }
+      li { margin-bottom: 3px; }
+      .skills { font-size: 13px; }
+      .skills p { margin-bottom: 4px; }
+      .skills b { font-weight: 650; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+      .print {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: var(--ink);
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 20px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .print:hover { background: var(--accent); }
+      @media print {
+        @page { margin: 13mm 14mm; }
+        body { background: #fff; font-size: 11.5px; }
+        .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+        .print { display: none; }
+        h2 { margin-top: 16px; }
+        .job { margin-bottom: 10px; page-break-inside: avoid; }
+      }
+      @media (max-width: 620px) {
+        .sheet { padding: 28px 22px; margin: 0; }
+        .two { grid-template-columns: 1fr; gap: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <header>
+        <h1>Dheeraj Poojary</h1>
+        <p class="role">PostgreSQL Database Developer</p>
+        <p class="contact">
+          <span>Mangaluru, Karnataka, India</span>
+          <a href="tel:+917619643020">+91 76196 43020</a>
+          <a href="mailto:poojarydheeraj30@gmail.com">poojarydheeraj30@gmail.com</a>
+          <a href="https://www.linkedin.com/in/dheeraj-poojary-0295552ba/">linkedin.com/in/dheeraj-poojary</a>
+        </p>
+      </header>
+
+      <h2>Summary</h2>
+      <p class="summary">
+        PostgreSQL database developer with production experience on enterprise smart-metering and utility-management
+        platforms. Works across SQL and PL/pgSQL development, JSON/JSONB data transformation, ETL and data integration,
+        reporting datasets and production troubleshooting. Comfortable reading execution plans, diagnosing slow queries
+        and functions, and reconciling data between systems until the numbers are defensible.
+      </p>
+
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <p><b>Databases:</b> PostgreSQL, SQL, PL/pgSQL, JSON/JSONB, dynamic SQL, stored procedures and functions</p>
+        <p><b>Development:</b> complex joins, CTEs, window functions, aggregations, subquery restructuring, set-based rewrites</p>
+        <p><b>Performance:</b> EXPLAIN (ANALYZE, BUFFERS), execution-plan analysis, indexing and composite indexes, join strategy, temporary-file and buffer investigation, vacuum and autovacuum monitoring</p>
+        <p><b>ETL and data:</b> Pentaho Data Integration (Kettle), Apache Airflow, n8n, data validation, reconciliation, reporting dataset preparation</p>
+        <p><b>Reporting:</b> Pentaho Reporting, ReportPlus, dashboard and report dataset design</p>
+        <p><b>Other:</b> Go utilities, REST API integration, Docker, Git, Java, Python, Nuxt.js (working knowledge)</p>
+      </div>
+
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="row">
+          <h3>SQL Database Administrator / Database Developer</h3>
+          <span class="when">Jun 2024 — Present</span>
+        </div>
+        <p class="org">Prasanna Technologies Pvt Ltd — Mangaluru, Karnataka</p>
+        <ul>
+          <li>Develop and maintain PostgreSQL SQL and PL/pgSQL for enterprise smart-metering and utility-management platforms.</li>
+          <li>Diagnose slow queries and functions using execution plans and runtime statistics; rewrite for set-based execution and add indexes matched to the access pattern.</li>
+          <li>Build and maintain ETL workflows that extract, type and transform JSON/JSONB payloads, enrich against master data, and load reporting datasets.</li>
+          <li>Implement data validation and reconciliation so failed or unmatched records are traceable rather than silently dropped.</li>
+          <li>Troubleshoot production issues in API push workflows, database connections, transactions and data consistency.</li>
+          <li>Develop Pentaho and ReportPlus reports and dashboards, and automate business workflows with n8n.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="row">
+          <h3>Frontend Developer Intern</h3>
+          <span class="when">Jan 2024 — Feb 2024</span>
+        </div>
+        <p class="org">Exelon Circuits Pvt Ltd — Manipal, Karnataka</p>
+        <ul>
+          <li>Built responsive interfaces in Nuxt.js; implemented interactive components and improved existing user workflows.</li>
+        </ul>
+      </div>
+
+      <h2>Selected Project Work</h2>
+      <ul>
+        <li><b>Query and function performance:</b> investigated multi-million-row reporting functions, compared estimated against actual rows in execution plans, and replaced row-at-a-time logic with pre-aggregated, set-based queries and concurrently built indexes.</li>
+        <li><b>ETL and JSON integration:</b> typed JSONB payloads once at the boundary, enriched records against master data with an exception path for unmatched keys, and made loads idempotent so re-runs cannot double-count.</li>
+        <li><b>API push reconciliation:</b> replaced a single success flag with explicit per-record states and a source-versus-acknowledged reconciliation, making missing records countable and retries safe.</li>
+      </ul>
+
+      <h2>Education</h2>
+      <div class="two">
+        <div class="job">
+          <div class="row">
+            <h3>Master of Computer Applications</h3>
+            <span class="when">2022 — 2024</span>
+          </div>
+          <p class="org">NMAM Institute of Technology, Nitte — CGPA 9.10</p>
+        </div>
+        <div class="job">
+          <div class="row">
+            <h3>Bachelor of Computer Applications</h3>
+            <span class="when">2019 — 2022</span>
+          </div>
+          <p class="org">Sri Bhuvanendra College, Karkala — CGPA 9.29</p>
+        </div>
+      </div>
+
+      <h2>Certifications &amp; Languages</h2>
+      <p class="summary">
+        SQL (Basic) — HackerRank · IoT and Cloud Applications, hands-on approach — NMAM Institute of Technology
+      </p>
+      <p class="summary">Languages: English, Kannada, Tulu, Hindi</p>
+    </main>
+    <button class="print" onclick="window.print()">Print / save as PDF</button>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+# Dheeraj Poojary — portfolio
+
+A portfolio for a PostgreSQL database developer. Dark instrumentation palette,
+monospace metadata labels, and a bespoke SVG schematic for each case study
+instead of stock photography.
+
+## Run it
+
+```sh
+bun install
+bun run dev        # http://localhost:5173
+bun run build      # dist/client (assets) + dist/portfolio/index.js (Worker)
+bun run typecheck
+bun test tests
+```
+
+## Where the content lives
+
+- `src/data/site.ts` — every word on the site: profile, the four case studies,
+  specialisms, skill groups with proficiency labels, experience, education.
+- `src/app/pages/*` — Home, About and the case-study page.
+- `src/app/visuals.tsx` — the four SVG schematics (`plan`, `pipeline`,
+  `reconcile`, `hierarchy`). They carry no invented measurements.
+- `public/resume.html` — a print-ready résumé. Browsers print it to PDF; the
+  header reads the same facts as the site, so update both together.
+- `public/images/portrait.webp` — the only photograph on the site.
+
+## Before publishing
+
+1. Confirm the email address in `src/data/site.ts`.
+2. Add a GitHub URL to `site.socials` once there is public work to show.
+3. Replace the qualitative outcomes in each case study with measured numbers
+   once you have them (the "What changed" list on each case-study page).
+
+## Deploy
+
+`deploy.json` points at the build output. After `bun run build`, deploy with the
+`sites_deploy` tool from this directory.
