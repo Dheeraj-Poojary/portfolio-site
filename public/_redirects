@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects — only read when the site is hosted on Pages.
+# Sites ignores this file.
+#
+# Why not the usual `/*  /index.html  200` catch-all: it shadows every path,
+# including /resume, /images/* and /assets/*. The resume must keep resolving
+# as a real file, so the rules below name the client-side routes explicitly.
+# Anything else gets a real 404 instead of the app shell, which is the correct
+# behaviour for a portfolio and keeps broken links visible.
+
+/about      /index.html  200
+/about/     /index.html  200
+/work/*     /index.html  200
