@@ -2,10 +2,9 @@
 // pages. Confidential client names, database names, consumer identifiers and
 // internal architecture are deliberately generalised or omitted.
 
-// CONFIRM BEFORE SHARING THE LINK: the two resumes disagree on this address
-// (…30@ vs …31@). Change it here and nowhere else — the Contact rail, the
-// header CTA, the footer and the social list all read from it.
-// `public/resume.html` still carries its own copy; update that too.
+// Confirmed by Dheeraj, 30 Nov 2026. The other resume's …31@ address was a
+// typo. Every contact link on the site reads from this constant, so changing
+// it here is enough — except `public/resume.html`, which keeps its own copy.
 const EMAIL = 'poojarydheeraj30@gmail.com'
 
 export const site = {
@@ -442,6 +441,8 @@ export const education = [
     org: 'NMAM Institute of Technology, Nitte',
     detail: 'CGPA 9.10',
   },
+  // Confirmed: 2019 — 2022. The resume that said 2019 — 2024 was wrong; it
+  // overlapped the MCA, which starts in 2022.
   {
     period: '2019 — 2022',
     title: 'Bachelor of Computer Applications',

@@ -27,10 +27,16 @@ bun test tests
 
 ## Before publishing
 
-1. Confirm the email address in `src/data/site.ts`.
+1. The email address and education dates are confirmed and recorded in
+   `src/data/site.ts` — no placeholders remain.
 2. Add a GitHub URL to `site.socials` once there is public work to show.
 3. Replace the qualitative outcomes in each case study with measured numbers
    once you have them (the "What changed" list on each case-study page).
+
+## Source
+
+Mirrored to the private repository `Dheeraj-Poojary/portfolio`. `dist/` is
+ignored: the deployed site comes from the Sites deploy, not from the repo.
 
 ## Deploy
 
