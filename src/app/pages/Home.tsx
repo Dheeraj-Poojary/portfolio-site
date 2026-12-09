@@ -57,6 +57,14 @@ const featured: Array<{
     image: '/images/projects/production-systems.jpg',
     icon: 'shield',
   },
+  {
+    slug: 'meter-history',
+    title: 'Asset & Meter Data Modelling',
+    blurb: 'Modelled meter replacements and network changes so history stays correct after every field visit.',
+    tags: ['PostgreSQL', 'Data Modelling', 'Constraints', 'Window Functions'],
+    image: '/images/projects/meter-history.jpg',
+    icon: 'layers',
+  },
 ]
 
 const glance: Array<{ name: TechName; label: string }> = [
