@@ -7,17 +7,24 @@
   --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
 
-  /* Instrument palette: near-black canvas, bone text, amber signal. */
-  --color-bg: #0b0b0c;
-  --color-surface: #121214;
-  --color-surface-2: #191a1d;
-  --color-line: #24242a;
-  --color-line-strong: #383840;
-  --color-fg: #edeae3;
-  --color-muted: #9c988e;
-  --color-faint: #6c6962;
-  --color-accent: #e9b44c;
-  --color-signal: #6fc2a8;
+  /* Palette: deep navy canvas, cool text, cyan signal. */
+  --color-bg: #050d1f;
+  --color-surface: #0a1730;
+  --color-surface-2: #0f2142;
+  --color-line: #16294a;
+  --color-line-strong: #274470;
+  --color-fg: #eaf2ff;
+  --color-muted: #93a9c9;
+  --color-faint: #64789a;
+  --color-accent: #35c8e8;
+  --color-signal: #34d399;
+
+  /* Light band used by the toolkit and project sections. */
+  --color-paper: #f4f8fd;
+  --color-ink: #0b1b33;
+  --color-ink-muted: #52678a;
+  --color-ink-line: #d8e3f0;
+  --color-glow: #2f9fe0;
 
   --radius-control: 10px;
   --radius-card: 18px;
@@ -145,6 +152,18 @@
 @utility image-frame {
   background: var(--color-surface-2);
   overflow: hidden;
+}
+
+/* Dot field, used as a quiet decoration beside section headings. */
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot, #b9cde3) 1.6px, transparent 1.6px);
+  background-size: 13px 13px;
+}
+
+/* Soft blue halo behind the hero graphic. */
+@utility halo {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-glow) 55%, transparent), transparent);
+  filter: blur(30px);
 }
 
 /* Hairline engineering grid, drawn with gradients so it costs nothing. */

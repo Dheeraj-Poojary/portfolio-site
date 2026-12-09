@@ -1,319 +1,468 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { principles, projects, site, specialisms, skillGroups } from '../../data/site'
-import { Lines, Reveal } from '../components/motion'
-import { WorkCard } from '../components/WorkCard'
-import { useLocalTime } from '../components/Nav'
+import { projects, site } from '../../data/site'
+import { TechIcon, type TechName } from '../components/TechIcon'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-// The hero sets the name at up to 190px per line, so break it into as few lines
-// as possible: two words on two lines, and a name with a middle initial as
-// “Dheeraj B” / “Poojary” rather than leaving the initial alone on a line.
-const nameWords = site.name.split(' ')
-const nameLines =
-  nameWords.length > 2 ? [nameWords.slice(0, -1).join(' '), nameWords[nameWords.length - 1]] : nameWords
+const toolkit: Array<{ name: TechName; label: string; note?: string }> = [
+  { name: 'postgres', label: 'PostgreSQL' },
+  { name: 'sql', label: 'SQL' },
+  { name: 'mysql', label: 'MySQL', note: 'Working Knowledge' },
+  { name: 'plpgsql', label: 'PL/pgSQL' },
+  { name: 'json', label: 'JSON/JSONB' },
+  { name: 'pentaho', label: 'Pentaho' },
+  { name: 'airflow', label: 'Apache Airflow' },
+  { name: 'n8n', label: 'n8n' },
+  { name: 'docker', label: 'Docker' },
+  { name: 'go', label: 'Go' },
+  { name: 'nuxt', label: 'Nuxt.js' },
+  { name: 'reportplus', label: 'ReportPlus' },
+]
+
+// The three cards the reference lays out side by side. Wording is a plain
+// description of the case study it links to; no numbers that the case study
+// does not already state.
+const featured: Array<{
+  slug: string
+  title: string
+  blurb: string
+  tags: string[]
+  image: string
+  icon: TechName
+}> = [
+  {
+    slug: 'query-plans',
+    title: 'Query Performance Engineering',
+    blurb: 'Rewrote reporting functions and designed indexes from execution plans and buffer statistics.',
+    tags: ['PostgreSQL', 'SQL', 'Indexing', 'EXPLAIN ANALYZE'],
+    image: '/images/projects/query-performance.jpg',
+    icon: 'gauge',
+  },
+  {
+    slug: 'etl-integration',
+    title: 'ETL & Data Integration',
+    blurb: 'Built batch pipelines that type JSONB payloads, enrich against master data and reconcile counts.',
+    tags: ['Pentaho', 'Airflow', 'ETL', 'n8n'],
+    image: '/images/projects/etl-integration.jpg',
+    icon: 'layers',
+  },
+  {
+    slug: 'push-reconciliation',
+    title: 'Production Data Systems',
+    blurb: 'Turned a single success flag into per-record states so failed pushes became countable.',
+    tags: ['SQL', 'Monitoring', 'Reconciliation', 'Reliability'],
+    image: '/images/projects/production-systems.jpg',
+    icon: 'shield',
+  },
+]
+
+const glance: Array<{ name: TechName; label: string }> = [
+  { name: 'postgres', label: 'Databases' },
+  { name: 'airflow', label: 'ETL & Data Engineering' },
+  { name: 'code', label: 'Development' },
+  { name: 'gauge', label: 'Performance' },
+  { name: 'shield', label: 'Reliability' },
+]
 
 export function Home() {
-  const time = useLocalTime()
-
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24">
-        <HeroField />
-        <SpecPanel />
-        <div className="relative mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 sm:px-8">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="mono-label"
-          >
-            PostgreSQL / Database Engineering
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mono-label hidden items-center gap-2 sm:flex"
-          >
-            <span className="size-1.5 rounded-full bg-signal" aria-hidden />
-            {site.availability}
-          </motion.p>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-8 sm:px-8">
-          <h1 className="font-display text-[clamp(58px,12.5vw,190px)]">
-            {nameLines.map((word, i, all) => (
-              <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <motion.span
-                  className="block"
-                  initial={{ y: '110%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1.1, delay: 0.15 + i * 0.1, ease }}
-                >
-                  {/* The trailing space keeps the heading's text content — and
-                      so its accessible name — “Dheeraj B Poojary”, not one word. */}
-                  {word}
-                  {i < all.length - 1 ? ' ' : ''}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-
-          <div className="mt-10 grid gap-8 border-t border-line pt-7 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.6, ease }}
-            >
-              <p className="font-display max-w-[15ch] text-balance text-[clamp(26px,3.6vw,44px)] leading-[1.08]">
-                {site.statement}
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.72, ease }}
-              className="flex flex-col gap-6"
-            >
-              <p className="max-w-md text-pretty text-[15.5px] leading-relaxed text-muted">{site.intro}</p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#work"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-fg px-5 text-[14px] font-medium text-bg transition-colors hover:bg-accent"
-                >
-                  Read the case studies
-                  <ArrowUpRight className="size-4" />
-                </a>
-                <a
-                  href={site.resume}
-                  className="inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-[14px] text-fg transition-colors hover:border-fg"
-                >
-                  Résumé
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="link-draw text-[14px] text-muted transition-colors hover:text-fg"
-                >
-                  {site.email}
-                </a>
-              </div>
-            </motion.div>
-          </div>
-
+      <section className="relative overflow-hidden pt-24 pb-12 sm:pt-28 lg:pb-14">
+        <HeroBackdrop />
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.04fr_1fr] lg:gap-8">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.95 }}
-            className="mono-label mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease }}
           >
-            <span>
-              {site.location} · {time} {site.utcOffset}
-            </span>
-            <span className="hidden sm:inline">Enterprise smart metering &amp; utility platforms</span>
-            <span>Scroll</span>
-          </motion.div>
-        </div>
-      </section>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/65">
+              <span>Database Engineering</span>
+              <span className="size-1 rounded-full bg-white/40" aria-hidden />
+              <span>Data Platforms</span>
+              <span className="hidden h-px w-12 bg-accent/80 sm:block" aria-hidden />
+            </p>
 
-      {/* Marquee */}
-      <div className="overflow-hidden border-y border-line py-4" aria-hidden>
-        <ul className="font-display flex w-max animate-marquee items-center gap-8 whitespace-nowrap text-[22px] text-fg/45 sm:text-[26px]">
-          {[...site.marquee, ...site.marquee].map((item, i) => (
-            <li key={i} className="flex items-center gap-8">
-              {item}
-              <span className="size-1 rounded-full bg-accent/70" />
-            </li>
-          ))}
-        </ul>
-      </div>
+            <h1 className="mt-6 text-[clamp(32px,3.55vw,56px)] leading-[1.06] font-semibold tracking-[-0.035em] text-white">
+              Engineering reliable <span className="text-accent">data.</span>
+              <br />
+              Optimizing what matters.
+            </h1>
 
-      {/* Selected work */}
-      <section id="work" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-24 sm:px-8 sm:pt-32">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="mono-label">Case studies</p>
-            <Lines
-              as="h2"
-              className="font-display mt-4 text-[clamp(36px,5.5vw,64px)]"
-              lines={['Selected work']}
-            />
-          </div>
-          <Reveal className="mono-label hidden text-right sm:block">
-            {projects.length} case studies
-            <span className="mt-1 block text-faint">2024 — 2026 · generalised</span>
-          </Reveal>
-        </div>
+            <p className="mt-6 flex flex-wrap items-center gap-x-2.5 text-[clamp(15px,1.5vw,20px)] text-white/75">
+              <span>PostgreSQL</span>
+              <Dot />
+              <span>SQL</span>
+              <Dot />
+              <span>ETL</span>
+              <Dot />
+              <span>Production Systems</span>
+            </p>
 
-        <div className="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-8 lg:gap-y-20">
-          {projects.map((p, i) => (
-            <WorkCard key={p.slug} project={p} index={i} />
-          ))}
-        </div>
-      </section>
-
-      {/* Specialisms */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-40">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mono-label">Specialisation</p>
-            <Lines
-              as="h2"
-              className="font-display mt-4 text-[clamp(32px,4.4vw,52px)]"
-              lines={['Four things', 'I do properly']}
-            />
-            <Reveal delay={0.1} className="mt-5 max-w-xs text-[15px] leading-relaxed text-muted">
-              Most of my work is two of these at once — the query and the pipeline that feeds it.
-            </Reveal>
-            <Reveal delay={0.2} className="mt-6">
-              <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[14px] font-medium">
-                Full skill breakdown
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </Reveal>
-          </div>
-
-          <ul className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
-            {specialisms.map((s, i) => (
-              <li key={s.title} className="group bg-bg p-6 transition-colors duration-500 hover:bg-surface sm:p-8">
-                <Reveal delay={i * 0.05}>
-                  <div className="flex items-baseline justify-between">
-                    <span className="mono-label tabular-nums text-faint">{s.index}</span>
-                    <span className="h-px w-8 bg-line-strong transition-all duration-500 group-hover:w-14 group-hover:bg-accent" />
-                  </div>
-                  <h3 className="font-display mt-5 text-[24px] sm:text-[27px]">{s.title}</h3>
-                  <p className="mt-3 text-pretty text-[14.5px] leading-relaxed text-muted">{s.body}</p>
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {s.tools.map((t) => (
-                      <li
-                        key={t}
-                        className="rounded-full border border-line px-2.5 py-1 font-mono text-[10.5px] tracking-[0.04em] text-faint"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* How I work */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-40">
-        <div className="rounded-card border border-line bg-surface/60 px-6 py-12 sm:px-12 sm:py-16">
-          <p className="mono-label">How I work</p>
-          <div className="mt-8 grid gap-10 sm:grid-cols-3 sm:gap-8">
-            {principles.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
-                <p className="font-display text-[20px] leading-snug sm:text-[22px]">{p.title}</p>
-                <p className="mt-3 text-pretty text-[14px] leading-relaxed text-muted">{p.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About teaser */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-28 sm:px-8 sm:pt-40">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          <Reveal>
-            <div className="relative aspect-[4/5] max-w-[420px] overflow-hidden rounded-image border border-line bg-surface">
-              <img
-                src="/images/portrait.webp"
-                alt={site.name}
-                className="size-full object-cover object-top opacity-90"
-                loading="lazy"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/80 to-transparent" />
-              <p className="mono-label absolute bottom-4 left-4">{site.location}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                className="inline-flex h-[50px] items-center gap-2 rounded-full bg-gradient-to-r from-[#3ee0ff] to-[#36a6f0] px-7 text-[14.5px] font-semibold text-[#04121f] shadow-[0_12px_40px_-10px_rgba(53,200,232,0.85)] transition hover:brightness-110"
+              >
+                Explore Projects
+                <ArrowRight className="size-4" />
+              </a>
+              <a
+                href={site.resume}
+                className="inline-flex h-[50px] items-center gap-2 rounded-full border border-white/30 px-7 text-[14.5px] font-medium text-white transition hover:border-white/70 hover:bg-white/5"
+              >
+                Download Résumé
+                <Download className="size-4" />
+              </a>
             </div>
-          </Reveal>
+          </motion.div>
 
-          <div className="flex flex-col justify-center">
-            <p className="mono-label">Background</p>
-            <Lines
-              as="h2"
-              className="font-display mt-4 max-w-[18ch] text-balance text-[clamp(32px,4.6vw,56px)]"
-              lines={['Enterprise data,', 'and the parts', 'that break']}
-            />
-            <Reveal delay={0.2} className="mt-7 max-w-xl space-y-4 text-pretty text-[15.5px] leading-relaxed text-muted">
-              <p>
-                I started on the frontend and moved toward the database, which turned out to be where the interesting
-                problems live. Since June 2024 I’ve worked on PostgreSQL inside smart-metering and utility platforms:
-                the reads, the master data, the reports built on top of them, and whatever is failing at the time.
-              </p>
-              <p>
-                What I bring is the middle of that stack — reading a plan, rewriting a function, and knowing which
-                upstream job produced the number that looks wrong.
-              </p>
-            </Reveal>
-            <Reveal delay={0.3} className="mt-8">
-              <Link to="/about" className="link-draw inline-flex items-center gap-1.5 text-[14.5px] font-medium">
-                More about me
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </Reveal>
-          </div>
+          <HeroGraphic />
         </div>
       </section>
 
-      {/* Stack strip */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-24 sm:px-8">
-        <div className="border-y border-line py-6">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3">
-            {skillGroups.slice(0, 5).map((g) => (
-              <li key={g.title} className="mono-label">
-                <span className="text-fg/80">{g.title}</span>
-                <span className="ml-2 text-faint">{g.level}</span>
+      {/* Engineering toolkit */}
+      <section id="expertise" className="scroll-mt-24 bg-paper text-ink">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[280px_1fr] lg:gap-14 lg:py-16">
+          <div>
+            <span className="block h-[3px] w-12 rounded-full bg-[#2f7fe0]" aria-hidden />
+            <h2 className="mt-5 text-[clamp(24px,2.4vw,30px)] font-semibold tracking-[-0.02em]">Engineering toolkit</h2>
+            <p className="mt-3 max-w-[32ch] text-[14.5px] leading-relaxed text-ink-muted">
+              A modern stack for building, optimizing and scaling data solutions.
+            </p>
+            <div className="mt-10 hidden size-[84px] dot-grid lg:block" aria-hidden />
+          </div>
+
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {toolkit.map((item) => (
+              <li
+                key={item.label}
+                className="flex min-h-[102px] flex-col items-center justify-center gap-2.5 rounded-xl border border-ink-line bg-white px-2 py-4 text-center shadow-[0_1px_2px_rgba(16,42,75,0.06)]"
+              >
+                <TechIcon name={item.name} className="size-7" />
+                <span className="text-[12.5px] leading-tight font-medium">{item.label}</span>
+                {item.note ? (
+                  <span className="rounded bg-[#e3f2fb] px-1.5 py-0.5 text-[9.5px] font-medium text-[#2f7fe0]">
+                    {item.note}
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Featured projects */}
+      <section id="projects" className="scroll-mt-24 bg-paper pb-16 text-ink lg:pb-20">
+        <div className="mx-auto grid max-w-[1400px] gap-8 px-5 sm:px-8 lg:grid-cols-[280px_1fr] lg:gap-14">
+          <div className="lg:pt-2">
+            <span className="block h-[3px] w-12 rounded-full bg-[#2f7fe0]" aria-hidden />
+            <h2 className="mt-5 text-[clamp(24px,2.4vw,30px)] font-semibold tracking-[-0.02em]">Featured Projects</h2>
+            <p className="mt-3 max-w-[30ch] text-[14.5px] leading-relaxed text-ink-muted">
+              Real-world solutions built with modern technologies.
+            </p>
+            <a
+              href="#projects"
+              className="mt-7 inline-flex h-11 items-center gap-2 rounded-full border border-ink-line bg-white px-5 text-[13.5px] font-medium text-[#1f5fae] transition hover:border-[#2f7fe0]"
+            >
+              View All Projects
+              <ArrowUpRight className="size-4" />
+            </a>
+          </div>
+
+          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {featured.map((card, i) => {
+              const project = projects.find((p) => p.slug === card.slug)!
+              return (
+                <motion.li
+                  key={card.slug}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                  transition={{ duration: 0.7, delay: i * 0.08, ease }}
+                >
+                  <Link
+                    to={`/work/${card.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-line bg-white shadow-[0_2px_10px_rgba(16,42,75,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(16,42,75,0.35)]"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden bg-[#0a1730]">
+                      <img
+                        src={card.image}
+                        alt=""
+                        className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <div className="flex items-center gap-2">
+                        <TechIcon name={card.icon} className="size-5 shrink-0" />
+                        <h3 className="text-[15px] leading-snug font-semibold tracking-[-0.01em]">{card.title}</h3>
+                      </div>
+                      <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">{card.blurb}</p>
+                      <p className="sr-only">{project.kicker} · {project.year}</p>
+                      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+                        <ul className="flex flex-wrap gap-1.5">
+                          {card.tags.map((t) => (
+                            <li
+                              key={t}
+                              className="rounded-full bg-[#eef4fb] px-2.5 py-1 text-[10.5px] font-medium text-[#52678a]"
+                            >
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#eef4fb] text-[#2f7fe0] transition group-hover:bg-[#2f7fe0] group-hover:text-white">
+                          <ArrowRight className="size-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* About and skills strip */}
+      <section className="relative overflow-hidden bg-[#071431]">
+        <WaveLines />
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-8 px-5 py-11 sm:px-8 lg:grid-cols-[1fr_1px_1.5fr_auto] lg:gap-10">
+          <div>
+            <h2 className="text-[21px] font-semibold tracking-[-0.01em] text-white">About Me</h2>
+            <p className="mt-2 max-w-[42ch] text-[13px] leading-relaxed text-white/70">
+              PostgreSQL Database Developer with hands-on experience in enterprise data platforms, SQL development, ETL
+              workflows and production troubleshooting.
+            </p>
+          </div>
+
+          <div className="hidden h-16 w-px bg-white/15 lg:block" aria-hidden />
+
+          <div>
+            <p className="text-[13px] font-semibold text-white">Skills at a Glance</p>
+            <ul className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-5">
+              {glance.map((s) => (
+                <li key={s.label} className="flex flex-col items-center gap-2 text-center">
+                  <TechIcon name={s.name} className="size-7" />
+                  <span className="text-[11.5px] leading-tight text-white/75">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-flex h-11 shrink-0 items-center gap-2 justify-self-start rounded-full bg-gradient-to-r from-[#3ee0ff] to-[#37a7f0] px-6 text-[13.5px] font-semibold text-[#04121f] shadow-[0_10px_30px_-12px_rgba(53,200,232,0.9)] transition hover:brightness-110 lg:justify-self-end"
+          >
+            Let’s Connect
+            <ArrowRight className="size-4" />
+          </a>
         </div>
       </section>
     </>
   )
 }
 
-// A short readout fills the middle of the fold on wide screens, where an empty
-// field of gradient would otherwise sit between the labels and the name.
-function SpecPanel() {
-  const rows = [
-    ['Focus', 'Database development & performance'],
-    ['Platform', 'Enterprise smart metering'],
-    ['Stack', 'PostgreSQL · PL/pgSQL · JSONB'],
-    ['Status', 'Open to database roles'],
-  ]
+function Dot() {
+  return <span className="size-1 rounded-full bg-accent/70" aria-hidden />
+}
+
+// Layered gradients stand in for a 3D render: a navy wash, a faint grid, and a
+// wide cyan bloom on the right where the hero graphic sits.
+function HeroBackdrop() {
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 lg:block">
-      <div className="mx-auto flex max-w-[1400px] justify-end px-8">
-        <dl className="w-[330px] border-t border-line">
-          {rows.map(([key, value]) => (
-            <div key={key} className="flex items-baseline justify-between gap-5 border-b border-line py-2.5">
-              <dt className="mono-label">{key}</dt>
-              <dd className="text-right text-[12.5px] text-fg/70">{value}</dd>
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 bg-[radial-gradient(85%_75%_at_72%_0%,#0d2f5c_0%,#071734_48%,#050d1f_100%)]" />
+      <div className="grid-lines absolute inset-0 opacity-25" />
+      <div className="absolute -top-24 right-[-8%] h-[70%] w-[52%] rounded-full bg-[radial-gradient(closest-side,rgba(47,159,224,0.5),transparent)] blur-[80px]" />
+      <div className="absolute bottom-[-20%] left-[-10%] h-[45%] w-[40%] rounded-full bg-[radial-gradient(closest-side,rgba(53,200,232,0.16),transparent)] blur-[90px]" />
+      <div className="grain absolute inset-0 opacity-[0.07]" />
+    </div>
+  )
+}
+
+function HeroGraphic() {
+  return (
+    <div aria-hidden className="relative mx-auto hidden w-full max-w-[640px] md:block">
+      <div className="halo absolute left-1/2 top-[52%] size-[380px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+
+      <div className="relative aspect-[10/7.2]">
+        {/* PostgreSQL cylinder */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.2, ease }}
+          className="absolute top-[28%] left-1/2 w-[34%] -translate-x-1/2"
+        >
+          <Cylinder />
+        </motion.div>
+
+        {/* SQL card */}
+        <motion.div
+          initial={{ opacity: 0, x: -14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.35, ease }}
+          className="absolute top-[6%] left-0 w-[24%] rounded-xl border border-white/15 bg-[#0a2137]/85 p-2.5 backdrop-blur-sm"
+        >
+          <p className="text-[10px] font-semibold tracking-[0.06em] text-white/90">SQL</p>
+          <p className="mt-1 font-mono text-[9px] leading-[1.5] text-[#9fd8f0]">
+            SELECT *
+            <br />
+            FROM data;
+          </p>
+          <div className="mt-2 flex items-end gap-[3px]">
+            {[40, 65, 90, 55].map((h, i) => (
+              <span key={i} className="w-[3px] rounded-sm bg-accent/80" style={{ height: `${h / 8}px` }} />
+            ))}
+          </div>
+        </motion.div>
+
+        {/* JSONB card */}
+        <motion.div
+          initial={{ opacity: 0, x: -14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease }}
+          className="absolute top-[40%] left-[0%] w-[22%] rounded-xl border border-white/15 bg-[#0a2137]/85 p-2.5 backdrop-blur-sm"
+        >
+          <p className="text-[10px] font-semibold tracking-[0.06em] text-white/90">JSONB</p>
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="font-mono text-[13px] text-[#9fd8f0]">{'{ }'}</span>
+            <span className="h-[3px] w-8 rounded-full bg-accent" />
+          </div>
+        </motion.div>
+
+        {/* Checklist */}
+        <motion.div
+          initial={{ opacity: 0, x: 14 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.45, ease }}
+          className="absolute top-[2%] left-[55%] w-[26%] rounded-xl border border-signal/30 bg-[#082033]/85 p-2.5 backdrop-blur-sm"
+        >
+          {['ETL Pipelines', 'Data Integration', 'Performance Tuning', 'Data Reliability'].map((row) => (
+            <p key={row} className="flex items-center gap-1.5 py-[2px] text-[9.5px] text-white/85">
+              <span className="grid size-[11px] shrink-0 place-items-center rounded-[3px] bg-signal/90 text-[#04121f]">
+                <svg viewBox="0 0 10 10" className="size-2">
+                  <path d="M2 5.2 4 7l4-4.2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </span>
+              {row}
+            </p>
+          ))}
+        </motion.div>
+
+        {/* Integration tiles */}
+        <div className="absolute top-[36%] left-[84%] flex w-[17%] flex-col gap-2">
+          {[
+            { name: 'airflow' as TechName, label: 'Apache Airflow' },
+            { name: 'pentaho' as TechName, label: 'Pentaho' },
+            { name: 'n8n' as TechName, label: 'n8n' },
+          ].map((t) => (
+            <div
+              key={t.label}
+              className="flex items-center gap-2 rounded-lg border border-white/15 bg-[#0a2137]/85 px-2 py-1.5 backdrop-blur-sm"
+            >
+              <TechIcon name={t.name} className="size-4 shrink-0" />
+              <span className="truncate text-[8.5px] font-medium text-white/85">{t.label}</span>
             </div>
           ))}
-        </dl>
+        </div>
+
+        {/* Base tiles */}
+        <div className="absolute bottom-0 left-[10%] flex w-[78%] gap-1.5">
+          {[
+            { name: 'mysql' as TechName, label: 'MySQL' },
+            { name: 'docker' as TechName, label: 'Docker' },
+            { name: 'go' as TechName, label: 'Go' },
+            { name: 'nuxt' as TechName, label: 'Nuxt.js' },
+            { name: 'reportplus' as TechName, label: 'ReportPlus' },
+          ].map((t) => (
+            <div
+              key={t.label}
+              className="flex flex-1 flex-col items-center gap-1 rounded-lg border border-white/15 bg-[#0a2137]/85 px-1 py-2 backdrop-blur-sm"
+            >
+              <TechIcon name={t.name} className="size-4" />
+              <span className="truncate text-[8.5px] font-medium text-white/80">{t.label}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Connector lines */}
+        <svg viewBox="0 0 100 80" className="absolute inset-0 size-full" fill="none">
+          <path d="M27 14 H34" stroke="#35c8e8" strokeWidth="0.35" strokeDasharray="1.4 1.2" opacity="0.8" />
+          <path d="M25 42 H31" stroke="#35c8e8" strokeWidth="0.35" strokeDasharray="1.4 1.2" opacity="0.8" />
+          <path d="M57 8 H63" stroke="#34d399" strokeWidth="0.35" strokeDasharray="1.4 1.2" opacity="0.7" />
+          <path d="M70 46 H88" stroke="#35c8e8" strokeWidth="0.35" strokeDasharray="1.4 1.2" opacity="0.7" />
+          <path d="M50 62 V72" stroke="#35c8e8" strokeWidth="0.35" strokeDasharray="1.4 1.2" opacity="0.6" />
+        </svg>
       </div>
     </div>
   )
 }
 
-// One amber field and a hairline grid, masked out before the headline. Restrained
-// on purpose: the diagrams carry the visual interest.
-function HeroField() {
+function Cylinder() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(120%_90%_at_70%_0%,#000_20%,transparent_75%)] opacity-70" />
-      <div className="absolute -top-[30%] right-[-10%] h-[80%] w-[60%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_26%,transparent),transparent)] blur-[90px]" />
-      <div className="absolute -bottom-[10%] left-[-5%] h-[50%] w-[45%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-signal)_12%,transparent),transparent)] blur-[100px]" />
-      <div className="grain absolute inset-0" />
+    <div className="relative">
+      <svg viewBox="0 0 200 170" className="w-full drop-shadow-[0_18px_40px_rgba(47,159,224,0.45)]">
+        <defs>
+          <linearGradient id="dbTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#8fe0ff" />
+            <stop offset="1" stopColor="#2f8fd0" />
+          </linearGradient>
+          <linearGradient id="dbBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#123f66" />
+            <stop offset="0.42" stopColor="#3d8fc4" />
+            <stop offset="1" stopColor="#0f3355" />
+          </linearGradient>
+          <linearGradient id="dbBase" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#1c5580" />
+            <stop offset="1" stopColor="#0a2540" />
+          </linearGradient>
+        </defs>
+        <path d="M32 46v56c0 13 30 24 68 24s68-11 68-24V46Z" fill="url(#dbBody)" />
+        <path d="M32 76c0 13 30 24 68 24s68-11 68-24" fill="none" stroke="#8fe0ff" strokeWidth="1.5" opacity="0.5" />
+        <path d="M32 93c0 13 30 24 68 24s68-11 68-24" fill="none" stroke="#8fe0ff" strokeWidth="1.2" opacity="0.25" />
+        <ellipse cx="100" cy="132" rx="70" ry="10" fill="#04121f" opacity="0.45" />
+        <ellipse cx="100" cy="46" rx="68" ry="22" fill="url(#dbTop)" />
+        <ellipse cx="100" cy="46" rx="68" ry="22" fill="none" stroke="#bff0ff" strokeWidth="1.4" opacity="0.8" />
+        <circle cx="100" cy="88" r="27" fill="#06263d" opacity="0.55" stroke="#9fe4ff" strokeWidth="1.4" />
+        <path d="M92 78c0 10-4 16 0 20m16-20c0 10 4 16 0 20" fill="none" stroke="#9fe4ff" strokeWidth="1.8" strokeLinecap="round" />
+        <text x="100" y="158" textAnchor="middle" fontSize="13" fontWeight="600" fill="#eaf6ff" fontFamily="Inter, sans-serif">
+          PostgreSQL
+        </text>
+      </svg>
     </div>
+  )
+}
+
+// Thin neon wave lines under the About strip, drawn as one SVG so the section
+// keeps a flat background.
+function WaveLines() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 1440 220"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute inset-0 size-full opacity-70"
+      fill="none"
+    >
+      {Array.from({ length: 14 }).map((_, i) => (
+        <path
+          key={i}
+          d={`M0 ${140 + i * 6} C 240 ${60 + i * 4}, 520 ${210 - i * 5}, 780 ${130 + i * 3} S 1240 ${40 + i * 5}, 1440 ${110 + i * 4}`}
+          stroke={i % 3 === 0 ? '#35c8e8' : '#2f6ea8'}
+          strokeWidth="0.8"
+          opacity={0.12 + (i % 4) * 0.05}
+        />
+      ))}
+      <path
+        d="M0 170 C 260 90, 560 230, 820 150 S 1260 60, 1440 130"
+        stroke="#3ee0ff"
+        strokeWidth="1.2"
+        opacity="0.5"
+      />
+    </svg>
   )
 }
