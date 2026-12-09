@@ -45,9 +45,14 @@ function Pages() {
   )
 }
 
+// Sites and Cloudflare Pages serve the app from the domain root (base "/").
+// A GitHub Pages project site serves it from /<repo>/, so vite passes that
+// prefix in as BASE_URL and the router needs it as its basename.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename || undefined}>
       <ScrollManager />
       <Nav />
       <Pages />

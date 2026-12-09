@@ -1,14 +1,23 @@
 import { ArrowUpRight } from 'lucide-react'
+import { useLocation } from 'react-router'
 
 import { site } from '../../data/site'
+import { cx } from '../lib/cx'
 import { Lines, Reveal } from './motion'
 import { useLocalTime } from './Nav'
 
 export function Footer() {
   const time = useLocalTime()
+  const { pathname } = useLocation()
+  // On the home page the About strip closes the page, so the footer needs no
+  // top gap; other pages still need room after their last block.
+  const onHome = pathname === '/'
 
   return (
-    <footer id="contact" className="mt-32 scroll-mt-24 border-t border-line sm:mt-44">
+    <footer
+      id="contact"
+      className={cx('scroll-mt-24 border-t border-line', onHome ? 'mt-0' : 'mt-32 sm:mt-44')}
+    >
       <div className="mx-auto max-w-[1400px] px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
           <div>

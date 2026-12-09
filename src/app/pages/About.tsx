@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 
 import { education, experience, facts, principles, site, skillGroups } from '../../data/site'
+import { asset } from '../lib/asset'
 import { Lines, Reveal } from '../components/motion'
 
 export function About() {
@@ -27,7 +28,7 @@ export function About() {
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-image border border-line bg-surface">
               <img
-                src="/images/portrait.webp"
+                src={asset('/images/portrait.webp')}
                 alt={site.name}
                 className="size-full object-cover object-top opacity-90"
               />

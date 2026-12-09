@@ -9,6 +9,7 @@ dist
 
 # local verification captures
 screenshot*.png
+shot-*.png
 
 # attached source documents — kept out of the repository
 .cloud-attachments/

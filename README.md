@@ -35,8 +35,9 @@ bun test tests
 
 ## Source
 
-Mirrored to the private repository `Dheeraj-Poojary/portfolio`. `dist/` is
-ignored: the deployed site comes from the Sites deploy, not from the repo.
+The code lives in the public repository
+`https://github.com/Dheeraj-Poojary/portfolio-site`. `dist/` is ignored: the
+deployed site comes from a build, not from the repo.
 
 ## Deploy
 
@@ -45,7 +46,20 @@ Two hosts, two build commands, one source tree.
 | Host | Build command | Output |
 | --- | --- | --- |
 | Freebuff Sites (current URL) | `bun run build` | `dist/client` assets + `dist/portfolio` Worker |
+| GitHub Pages | `bun run build:pages --base /portfolio-site/` | `dist/client`, static only |
 | Cloudflare Pages (custom domain) | `bun install --frozen-lockfile && bun run build:pages` | `dist/client`, static only |
+
+### GitHub Pages
+
+The workflow `.github/workflows/pages.yml` builds and publishes the site on
+every push to `main`. The published URL is
+`https://dheeraj-poojary.github.io/portfolio-site/`.
+
+A project site lives under `/portfolio-site/`, so the build gets that prefix as
+Vite's base URL. `src/app/App.tsx` reads `import.meta.env.BASE_URL` and hands it
+to the router as its basename, which keeps `/work/<slug>` and `/about` working.
+The workflow also copies `index.html` to `404.html` so a deep link loads the app
+shell instead of a 404 page.
 
 Sites: `deploy.json` points at the build output; after `bun run build`, deploy
 with the `sites_deploy` tool from this directory.

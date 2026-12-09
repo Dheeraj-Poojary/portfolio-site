@@ -2,6 +2,8 @@
 // pages. Confidential client names, database names, consumer identifiers and
 // internal architecture are deliberately generalised or omitted.
 
+import { asset } from '../app/lib/asset'
+
 // Confirmed by Dheeraj, 30 Nov 2026. The other resume's …31@ address was a
 // typo. Every contact link on the site reads from this constant, so changing
 // it here is enough — except `public/resume.html`, which keeps its own copy.
@@ -20,7 +22,7 @@ export const site = {
   phoneHref: '+917619643020',
   available: true,
   availability: 'Open to database and data engineering roles',
-  resume: '/resume.html',
+  resume: asset('/resume.html'),
   // The one-line statement that sits under the name.
   statement: 'I make enterprise data fast, correct, and hard to break.',
   intro:
@@ -28,7 +30,7 @@ export const site = {
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dheeraj-poojary-0295552ba/' },
     { label: 'Email', href: `mailto:${EMAIL}` },
-    { label: 'Résumé', href: '/resume.html' },
+    { label: 'Résumé', href: asset('/resume.html') },
     // Add your profile URL, then uncomment:
     // { label: 'GitHub', href: 'https://github.com/your-handle' },
   ],

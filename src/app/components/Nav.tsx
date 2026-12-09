@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 
 import { site } from '../../data/site'
@@ -87,14 +86,6 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="hidden items-center gap-2 rounded-full border border-signal/50 bg-signal/10 px-4 py-2 text-[12.5px] font-medium text-[#b7f5df] transition hover:border-signal sm:inline-flex"
-          >
-            <span className="size-2 rounded-full bg-signal shadow-[0_0_10px_rgba(52,211,153,0.9)]" aria-hidden />
-            Open to Opportunities
-            <ArrowRight className="size-3.5" />
-          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
