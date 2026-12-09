@@ -396,8 +396,8 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'ETL and data engineering',
     level: 'Production',
-    items: 'Pentaho Data Integration (Kettle), data transformation and validation, reconciliation, reporting dataset preparation',
-    note: 'Apache Airflow and n8n: working knowledge, used for orchestration and workflow automation',
+    items:
+      'ETL design and integration, Pentaho Data Integration (Kettle), Apache Airflow orchestration, n8n workflows, data transformation and validation, reconciliation, reporting dataset preparation',
   },
   {
     title: 'Reporting',
@@ -405,15 +405,16 @@ export const skillGroups: SkillGroup[] = [
     items: 'Pentaho Reporting, ReportPlus, dashboard and report dataset design',
   },
   {
-    title: 'Backend and tooling',
-    level: 'Working',
-    items: 'Go utilities, REST API and database integration, Docker, Git, Java, Python',
-    note: 'Nuxt.js: working knowledge from a frontend internship',
+    title: 'APIs, version control and tooling',
+    level: 'Production',
+    items:
+      'REST API and database integration, API and function development, Git and GitHub version control, Docker',
+    note: 'Python, Go utilities and Java: working knowledge',
   },
   {
     title: 'Currently learning',
     level: 'Learning',
-    items: 'Managed PostgreSQL on cloud (RDS, Cloud SQL), dbt, Terraform and CI pipelines',
+    items: 'Managed PostgreSQL on cloud (RDS, Cloud SQL), dbt, Terraform and CI/CD pipelines, NoSQL and MongoDB',
     note: 'Training and self-directed study only — not yet production experience',
   },
 ]
@@ -424,7 +425,7 @@ export const experience = [
     title: 'SQL Database Administrator / Database Developer',
     org: 'Prasanna Technologies, Mangaluru',
     detail:
-      'PostgreSQL development, ETL and production support for smart-metering and utility-management platforms: SQL and PL/pgSQL, JSONB transformation, performance investigation, reporting, and data integration.',
+      'PostgreSQL development, ETL design and integration, REST API and database integration, and production support for smart-metering and utility-management platforms: SQL and PL/pgSQL, JSONB transformation, performance investigation, reporting, and data integration.',
   },
   {
     period: 'Jan 2024 — Feb 2024',
