@@ -16,4 +16,13 @@ function clean(dir) {
 }
 
 // fileURLToPath keeps Windows paths usable; URL.pathname would yield /C:/…
-clean(fileURLToPath(new URL('../dist', import.meta.url)))
+const dist = fileURLToPath(new URL('../dist', import.meta.url))
+clean(dist)
+
+// `public/_redirects` exists for Cloudflare Pages. Sites is a Worker with static
+// assets, and its uploader validates that file against a different rule set:
+// it rejects these rewrites with "Infinite loop detected in this rule"
+// (Cloudflare code 100324). `spa: true` in deploy.json already serves the app
+// shell for client routes, so remove the file from the Sites upload only.
+// `bun run build:pages` skips this script, so Pages still gets it.
+rmSync(join(dist, 'client', '_redirects'), { force: true })
