@@ -9,6 +9,13 @@ import { useLocalTime } from '../components/Nav'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+// The hero sets the name at up to 190px per line, so break it into as few lines
+// as possible: two words on two lines, and a name with a middle initial as
+// “Dheeraj B” / “Poojary” rather than leaving the initial alone on a line.
+const nameWords = site.name.split(' ')
+const nameLines =
+  nameWords.length > 2 ? [nameWords.slice(0, -1).join(' '), nameWords[nameWords.length - 1]] : nameWords
+
 export function Home() {
   const time = useLocalTime()
 
@@ -40,7 +47,7 @@ export function Home() {
 
         <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-8 sm:px-8">
           <h1 className="font-display text-[clamp(58px,12.5vw,190px)]">
-            {site.name.split(' ').map((word, i, all) => (
+            {nameLines.map((word, i, all) => (
               <span key={word} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
                 <motion.span
                   className="block"
