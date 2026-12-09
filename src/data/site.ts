@@ -386,6 +386,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Database development',
     level: 'Production',
     items: 'PostgreSQL, SQL, PL/pgSQL, stored procedures and functions, complex joins, CTEs, window functions, subqueries, dynamic SQL, JSON and JSONB',
+    note: 'MySQL: working knowledge, not day-to-day production work',
   },
   {
     title: 'Performance and reliability',
