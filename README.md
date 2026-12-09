@@ -52,8 +52,10 @@ Two hosts, two build commands, one source tree.
 ### GitHub Pages
 
 The workflow `.github/workflows/pages.yml` builds and publishes the site on
-every push to `main`. The published URL is
-`https://dheeraj-poojary.github.io/portfolio-site/`.
+every push to `main`. The repository is private, and GitHub only publishes
+Pages from a private repository on a paid plan, so the Pages copy
+(`https://dheeraj-poojary.github.io/portfolio-site/`) stays offline until the
+account has one. The Freebuff Sites URL stays live either way.
 
 A project site lives under `/portfolio-site/`, so the build gets that prefix as
 Vite's base URL. `src/app/App.tsx` reads `import.meta.env.BASE_URL` and hands it
