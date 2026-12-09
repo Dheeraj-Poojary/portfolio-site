@@ -49,7 +49,7 @@ export function Home() {
                   transition={{ duration: 1.1, delay: 0.15 + i * 0.1, ease }}
                 >
                   {/* The trailing space keeps the heading's text content — and
-                      so its accessible name — “Dheeraj Poojary”, not one word. */}
+                      so its accessible name — “Dheeraj B Poojary”, not one word. */}
                   {word}
                   {i < all.length - 1 ? ' ' : ''}
                 </motion.span>

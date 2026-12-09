@@ -8,7 +8,7 @@
 const EMAIL = 'poojarydheeraj30@gmail.com'
 
 export const site = {
-  name: 'Dheeraj Poojary',
+  name: 'Dheeraj B Poojary',
   initials: 'DP',
   role: 'PostgreSQL Database Developer',
   location: 'Mangaluru, India',

@@ -1,4 +1,4 @@
-# Dheeraj Poojary — portfolio
+# Dheeraj B Poojary — portfolio
 
 A portfolio for a PostgreSQL database developer. Dark instrumentation palette,
 monospace metadata labels, and a bespoke SVG schematic for each case study
